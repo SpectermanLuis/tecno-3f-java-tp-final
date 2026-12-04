@@ -1,3 +1,8 @@
+/**
+ *  Paso 4 - Crear la clase ArmaCorta
+ *           Hereda de Arma
+ */
+
 public class ArmaCorta extends Arma {
 
     private boolean esAutomatica;

@@ -1,6 +1,6 @@
 /**
- * Clase abstracta: no tiene sentido crear un arma que no sea corta ni larga.
- */
+* Paso 3 - Crear la clase abstracta Arma
+**/
 public abstract class Arma {
 
     private String marca;
@@ -50,12 +50,10 @@ public abstract class Arma {
     public void setEstado(EstadoArma estado) { this.estado = estado; }
 
     public Policia getPolicia() { return policia; }
-    // Se usa desde Policia.asignarArma(...)
     public void setPolicia(Policia policia) { this.policia = policia; }
 
     /**
      * Del policía se muestran solo nombre, apellido y legajo (o "Sin asignar"),
-     * sin llamar a policia.toString() para evitar recursión infinita.
      */
     @Override
     public String toString() {

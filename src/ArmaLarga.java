@@ -1,3 +1,7 @@
+/**
+ * Paso 5 - Crear la clase ArmaLarga
+ *          Hereda de Arma
+ */
 public class ArmaLarga extends Arma implements Comparable<ArmaLarga> {
 
     private static final int NIVEL_MIN = 1;
