@@ -1,5 +1,7 @@
 /**
- * Representa a un policía. Tiene una única arma asignada y pertenece a un escuadrón.
+ * Paso 2 - Crear la clase Policia
+ * Representa a un policía.
+ * Tiene una única arma asignada y pertenece a un escuadrón.
  */
 public class Policia {
 
@@ -10,7 +12,9 @@ public class Policia {
     private Arma arma;
 
     /**
-     * El escuadrón y el arma se completan después con agregarPolicia(...) y asignarArma(...).
+     * Constructor
+     * El escuadrón y el arma se completan después con
+     * agregarPolicia(...) y asignarArma(...).
      */
     public Policia(String nombre, String apellido, int legajo) {
         this.nombre = nombre;
@@ -44,27 +48,38 @@ public class Policia {
 
     /**
      * Devuelve solo nombre, apellido y legajo. Lo usa Arma para mostrar a su policía
-     * sin llamar a un toString() que pudiera imprimir el arma (evita recursión infinita).
      */
     public String getNombreCompletoYLegajo() {
         return nombre + " " + apellido + " (legajo " + legajo + ")";
     }
 
+    /**
+     * Getter y Setter de Nombre
+     */
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
 
+    /**
+     * Getter y Setter de Apellido
+     */
     public String getApellido() { return apellido; }
     public void setApellido(String apellido) { this.apellido = apellido; }
 
+    /**
+     * Getter y Setter de Legajo
+     */
     public int getLegajo() { return legajo; }
     public void setLegajo(int legajo) { this.legajo = legajo; }
 
+    /**
+     * Getter y Setter de Escuadron
+     */
     public Escuadron getEscuadron() { return escuadron; }
     // Se usa desde Escuadron.agregarPolicia(...)
     public void setEscuadron(Escuadron escuadron) { this.escuadron = escuadron; }
 
     public Arma getArma() { return arma; }
-    // No hay setArma público: el arma se asigna solo con asignarArma(...) para mantener la consistencia.
+    // No hay setArma público: el arma se asigna solo con asignarArma(...) .
 
     @Override
     public String toString() {
