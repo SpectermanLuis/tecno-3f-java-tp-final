@@ -1,3 +1,7 @@
+/**
+ * Paso 6 - Crear la clase Escuadron
+ */
+
 import java.util.ArrayList;
 
 public class Escuadron {
@@ -36,11 +40,11 @@ public class Escuadron {
     }
 
     /** Muestra cada arma y el policía al que corresponde, o "Sin asignar". */
+
     public void listarArmas() {
-        System.out.println("Armas del escuadrón " + nombre + " (" + comisaria + "):");
+        System.out.println("--- Armamento del Escuadrón " + nombre + " (" + comisaria + ") ---");
         for (Arma a : armas) {
-            System.out.println("  - " + a.getClass().getSimpleName() + " " + a.getMarca()
-                    + " " + a.getCalibre() + " mm [" + a.getEstado() + "] -> " + a.getDescripcionPolicia());
+            System.out.println(a.toString());
         }
     }
 
