@@ -18,6 +18,12 @@ public class Escuadron {
         this.armas = new ArrayList<>();
     }
 
+
+    /**
+     * Paso 7 - Conectar los objetos entre si
+     *          agregarPolicia
+     *          agregarArma
+     */
     /** Agrega el policía y actualiza ambos lados de la relación. No permite duplicados. */
     public void agregarPolicia(Policia p) {
         if (p == null || policias.contains(p)) {

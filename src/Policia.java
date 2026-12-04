@@ -30,6 +30,11 @@ public class Policia {
      * - el arma ya está asignada a otro policía.
      * Así se garantiza que cada policía tenga una única arma y cada arma un único policía.
      */
+
+    /**
+     * Paso 7 - Conectar los objetos entre si
+     *          asignarArma
+     */
     public void asignarArma(Arma arma) {
         if (arma == null) {
             throw new IllegalArgumentException("El arma no puede ser null.");
