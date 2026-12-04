@@ -45,13 +45,55 @@ public class Escuadron {
         return policias.size();
     }
 
-    /** Muestra cada arma y el policía al que corresponde, o "Sin asignar". */
+
+    // Listar todos los policías del escuadrón
+    public void listarPolicias() {
+
+        System.out.println("\n================ LISTADO DE POLICIAS ================");
+
+        System.out.printf("%-25s %-25s %-15s%n",
+                "NOMBRE", "APELLIDO", "LEGAJO");
+
+        System.out.println("----------------------------------------------------------------");
+
+        for (Policia policia : policias) {
+
+            System.out.printf("%-25s %-25s %-15d%n",
+                    policia.getNombre(),
+                    policia.getApellido(),
+                    policia.getLegajo());
+        }
+
+        System.out.println("================================================================");
+    }
 
     public void listarArmas() {
-        System.out.println("--- Armamento del Escuadrón " + nombre + " (" + comisaria + ") ---");
-        for (Arma a : armas) {
-            System.out.println(a.toString());
+
+        System.out.println("\n================ LISTADO DE ARMAS DEL ESCUADRON ================");
+
+        System.out.printf("%-18s %-10s %-12s %-15s %-20s%n",
+                "MARCA", "CALIBRE", "CAPACIDAD", "ESTADO", "POLICIA");
+
+        System.out.println("--------------------------------------------------------------------------");
+
+        for (Arma arma : armas) {
+
+            String nombrePolicia = "Sin asignar";
+
+            if (arma.getPolicia() != null) {
+                nombrePolicia = arma.getPolicia().getNombre()
+                        + " " + arma.getPolicia().getApellido();
+            }
+
+            System.out.printf("%-18s %-10.2f %-12d %-15s %-20s%n",
+                    arma.getMarca(),
+                    arma.getCalibre(),
+                    arma.getCapacidadMuniciones(),
+                    arma.getEstado(),
+                    nombrePolicia);
         }
+
+        System.out.println("==========================================================================");
     }
 
     public int cantidadArmasEnCondiciones() {

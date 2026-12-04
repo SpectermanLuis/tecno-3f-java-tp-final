@@ -26,16 +26,10 @@ public class Main {
         // 1. Escuadrón con 4 policías
         Escuadron escuadron = new Escuadron("Halcón", "Comisaría 1ra Caseros");
 
-        // Policia poli1 = new Policia("Juan", "Pérez", 1001);
-        // Policia poli2 = new Policia("María", "Gómez", 1002);
-        // Policia poli3 = new Policia("Carlos", "López", 1003);
-        // Policia poli4 = new Policia("Lucía", "Fernández", 1004);
-
         Policia poli1 = new Policia("Juan", "Moreira", 1001);
         Policia poli2 = new Policia("María", "Perez", 1002);
         Policia poli3 = new Policia("Esteban", "Quito", 1003);
         Policia poli4 = new Policia("Cecilia", "Gomez", 1004);
-
 
         escuadron.agregarPolicia(poli1);
         escuadron.agregarPolicia(poli2);
@@ -66,6 +60,12 @@ public class Main {
         System.out.println("Cantidad de integrantes: " + escuadron.cantidadIntegrantes());
         System.out.println();
 
+        // Listar los policías del escuadron
+        System.out.println("Policias Integrantes del Escuadron");
+        escuadron.listarPolicias();
+        System.out.println();
+
+        // Listar las armas del escuadron
         escuadron.listarArmas();
         System.out.println();
 
