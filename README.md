@@ -1,6 +1,21 @@
 # TP Final – Sistema de gestión de personal y armamento policial
 
-Curso de Java Inicial · Tecno3F · Municipalidad de Tres de Febrero
+# Curso de Java Inicial · Tecno3F · Municipalidad de Tres de Febrero
+ 
+#  AÑO 2026
+
+## ALUMNO : SPECTERMAN LUIS OMAR     
+
+## DNI :  14.620.696
+
+
+## Contexto
+
+La policía de Tres de Febrero necesita un sistema para administrar su personal, organizado en escuadrones, y las armas que se les asignan. En este trabajo final vas a modelar ese sistema en Java aplicando clases, constructores, encapsulamiento, herencia, clases abstractas, enum, Comparable y colecciones.
+
+La consigna está organizada en pasos. Te recomendamos resolverlos en orden y probar cada uno antes de pasar al siguiente.
+
+
 
 ## Estructura
 
@@ -15,13 +30,6 @@ src/
 └── Main.java         pruebas de todo el sistema
 ```
 
-## Cómo compilar y ejecutar
-
-```bash
-javac -encoding UTF-8 -d out src/*.java
-java -cp out Main
-```
-
 ## Decisiones de diseño
 
 - **Asignación de armas (Paso 7):** `Policia.asignarArma(arma)` actualiza ambos lados de la relación y **rechaza** la asignación lanzando `IllegalStateException` si el policía ya tiene un arma o si el arma ya pertenece a otro policía. Así se cumple que cada policía tiene una única arma y cada arma un único policía. No hay `setArma()` público en `Policia` para que la relación solo se modifique por ese método.
@@ -31,42 +39,3 @@ java -cp out Main
 - **Encapsulamiento:** todos los atributos son privados; `Escuadron` devuelve copias de sus listas.
 - `agregarPolicia` y `agregarArma` ignoran `null` y duplicados.
 
-## Salida del programa
-
-```
-=== Escuadron{nombre='Halcón', comisaria='Comisaría 1ra Caseros', integrantes=4, armas=4} ===
-Cantidad de integrantes: 4
-
-Armas del escuadrón Halcón (Comisaría 1ra Caseros):
-  - ArmaCorta Glock 17 9.0 mm [EN_USO] -> Juan Pérez (legajo 1001)
-  - ArmaCorta Bersa Thunder 380 9.65 mm [EN_MANTENIMIENTO] -> Sin asignar
-  - ArmaLarga FN FAL 7.62 mm [EN_USO] -> María Gómez (legajo 1002)
-  - ArmaLarga Mossberg 500 18.5 mm [NUEVA] -> Carlos López (legajo 1003)
-
-Armas en condiciones de ser usadas: 1
-
-¿Las armas cortas pueden disparar a más de 200 m?
-  - Glock 17 (alcance 50 m): No
-  - Bersa Thunder 380 (alcance 250 m): Sí
-
-Comparación de armas largas:
-  fal.compareTo(escopeta) = 1
-  FN FAL (nivel 4) es MAYOR que Mossberg 500 (nivel 2)
-
-Detalle (toString) sin recursión infinita:
-  ArmaCorta{marca='Glock 17', calibre=9.0 mm, municiones=17, alcance=50 m, estado=EN_USO, policia=Juan Pérez (legajo 1001), automatica=no}
-  ArmaCorta{marca='Bersa Thunder 380', calibre=9.65 mm, municiones=15, alcance=250 m, estado=EN_MANTENIMIENTO, policia=Sin asignar, automatica=sí}
-  Policia{nombre='Juan', apellido='Pérez', legajo=1001}
-
-=== Casos de error ===
-Error esperado (nivel 7): Nivel inválido: 7. Debe estar entre 1 y 5.
-Error esperado (arma ya asignada): El arma Glock 17 ya está asignada a Juan Pérez (legajo 1001).
-Error esperado (policía con arma): El policía Juan Pérez (legajo 1001) ya tiene un arma asignada.
-
-Luego de asignar la Bersa a Lucía Fernández:
-Armas del escuadrón Halcón (Comisaría 1ra Caseros):
-  - ArmaCorta Glock 17 9.0 mm [EN_USO] -> Juan Pérez (legajo 1001)
-  - ArmaCorta Bersa Thunder 380 9.65 mm [EN_MANTENIMIENTO] -> Lucía Fernández (legajo 1004)
-  - ArmaLarga FN FAL 7.62 mm [EN_USO] -> María Gómez (legajo 1002)
-  - ArmaLarga Mossberg 500 18.5 mm [NUEVA] -> Carlos López (legajo 1003)
-```
